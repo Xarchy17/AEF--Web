@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Stok Barang AEFÈ Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="logo-text">AEFÈ Web</h1> 
+        <nav>
+            <a href="#" class="nav-item active">🏠 Dashboard</a>
+            <a href="#" class="nav-item">📦 Daftar Barang</a> 
+        </nav>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="dashboard" class="content-section active">
+            <header class="header">
+                <h2>Dashboard Utama</h2>
+                <button id="btn-tambah" class="btn-primary">➕ Tambah Barang Baru</button>
+            </header>
+
+            <section class="statistik">
+                <div class="stat-card">
+                    <h3>Total Stok</h3>
+                    <p id="total-stok">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Barang Hampir Habis</h3>
+                    <p id="hampir-habis">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Stok Aman</h3>
+                    <p id="stok-aman">0%</p>
+                </div>
+            </section>
+
+            <section class="daftar-barang">
+                <h3>Daftar Stok Terbaru (Ringkasan)</h3>
+                <table id="tabel-barang">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Barang</th>
+                            <th>Stok</th>
+                            <th>Harga Beli</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+                <button id="btn-download" class="btn-secondary">⬇️ Download Data (CSV)</button>
+            </section>
+        </div>
+
+        <div id="daftar-barang-page" class="content-section">
+            <header class="header">
+                <h2>📦 Daftar Semua Barang</h2>
+            </header>
+            <section class="daftar-barang">
+                <p>Tampilan semua data stok yang tersimpan di sistem.</p>
+                <table id="tabel-barang-all">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Barang</th>
+                            <th>Stok</th>
+                            <th>Harga Beli</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+                <button class="btn-secondary">Cetak Daftar</button>
+                <button id="btn-hapus-semua" class="btn-secondary btn-danger">❌ Hapus Semua Barang</button>
+            </section>
+        </div>
+
+        </div>
+
+    <div id="modal-tambah" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Tambah Item Stok Baru</h3>
+            <form id="form-tambah-barang">
+                <div class="form-group">
+                    <label for="input-nama">Nama Barang</label>
+                    <input type="text" id="input-nama" required>
+                </div>
+                <div class="form-group">
+                    <label for="input-stok">Stok Awal</label>
+                    <input type="number" id="input-stok" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="input-harga">Harga Beli (Rp)</label>
+                    <input type="number" id="input-harga" required min="0">
+                </div>
+                <button type="submit" class="btn-primary">Simpan Barang</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
